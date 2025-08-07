@@ -1,0 +1,49 @@
+    .ftco_navbar {
+            padding: 0;
+            background: #fff;
+            z-index: 3;
+            position: relative;
+    }
+
+     .ftco-navbar-light {
+            background: transparent !important;
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 3;
+            padding-top: 20px;
+          }
+
+          .ftco-navbar-light .navbar-brand {
+            color: #000;
+          }
+
+          .ftco-navbar-light .navbar-brand:hover,
+          .ftco-navbar-light .navbar-brand:focus {
+            color: #000;
+          }
+
+          .ftco-navbar-light .navbar-nav > .nav-item > .nav-link {
+            font-size: 18px;
+            padding-top: 0.9rem;
+            padding-bottom: 0.9rem;
+            padding-left: 20px;
+            padding-right: 20px;
+            color: #000;
+            position: relative;
+            opacity: 1 !important;
+          }
+
+          .ftco-navbar-light .navbar-nav > .nav-item > .nav-link:hover,
+          .navbar-brand
+            .ftco-navbar-light
+            .navbar-nav
+            > .nav-item
+            > .nav-link:focus,
+          .navbar-brand {
+            color: #e8ebea;
+          }
+          .ml-auto {
+            margin-left: auto !important;
+          }

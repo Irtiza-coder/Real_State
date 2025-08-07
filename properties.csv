@@ -1,0 +1,24 @@
+title,city,location,purpose,description,price,bedrooms,bathrooms,area_size,area_unit,email,mobile_no,image,property_type
+Luxury Apartment in Islamabad,islamabad,F-7,sale,Fully furnished luxury apartment with modern amenities central AC...,150000,3,2,2000,sqft,irtizaahmed189@gmail.com,12345678911,property_imgs/listing-5.jpg,apartment
+Modern Villa in Lahore,lahore,DHA Phase 5,sale,Modern Villa in Lahore,"85000000
+",5,4,1,kanal,asd@gmail.com,12345677111,property_imgs/listing-2_QT1E8Gw.jpg,house,""
+Affordable Flat in Karachi,karachi,Gulshan-e-Iqbal,rent,Well-maintained flat with basic amenities,"45000
+",2,1,800,sqft,asda@gmial.com,12346578978,property_imgs/work-6.jpg,apartment,""
+Penthouse in Islamabad,islamabad,Blue Area,sale,Ultra-luxury penthouse with private elevator and rooftop terrace.,120000000,4,3,4500,sqft,irtiza@gmail.com,12345678901,property_imgs/work-6.jpg,apartment
+Townhouse in Lahore,lahore,Bahria Town,rent,Gated community with 24/7 security and shared amenities.,110000,3,2,1800,sqft,asd@gmail.com,12345677889,property_imgs/image_3.jpg,house
+Studio Apartment in Rawalpindi,rawalpindi,Saddar,rent,Compact living space perfect for singles or students.,25000,1,1,500,sqft,asd@gmail.com,12345846131,property_imgs/bg_2.jpg,apartment
+Farmhouse in Islamabad,islamabad,Bani Gala,sale,Spacious farmhouse with organic garden and servant quarters.,250000000,6,5,4,kanal,irti@gmail.com,12345846131,property_imgs/image_6.jpg,house
+Serviced Apartment in Lahore,lahore,Gulberg,rent,Hotel-like services including cleaning and maintenance.,75000,2,2,1200,sqft,asdssshf@gmail.com,12345846131,property_imgs/bg_1.jpg,apartment
+Duplex in Karachi,karachi,Clifton,sale,Sea-facing property with modern architecture.,95000000,4,3,3200,sqft,assshf@gmail.com,12345846131,property_imgs/image_2.jpg,house
+Builder Floor in Islamabad,islamabad,E-11,sale,Newly constructed with high-quality finishes.,45000000,3,2,2000,sqft,ali@gmail.com,78945612351,property_imgs/img_1.jpg,house
+House in Peshawar,peshawar,Hayatabad Phase 3,sale,Spacious family home with a lawn and garage.,35000000,4,3,1,kanal,ali@gmail.com,12345678911,property_imgs/img_3.jpg,house
+Affordable Flat in Faisalabad,faisalabad,Satiana Road,rent,Ideal for students or young professionals.,25000,1,1,800,sqft,irtiza@gmail.com,12345678911,property_imgs/img_2.jpg,apartment
+Plot in Lahore,lahore,Bahria Orchard,sale,Elegant duplex with wooden flooring and a terrace garden.,8500000,6,4,10,marla,irtiza@gmail.com,12345678911,property_imgs/hero_bg_2.jpg,house
+Small House in Multan,lahore,Cantt,sale,Cozy home with a small garden and garage.,22000000,3,2,10,marla,irtiza@gmail.com,12345678911,property_imgs/hero_bg_3.jpg,house
+Modern Bungalow in Haripur,hyderabad,cantt,sale,Peaceful location with mountain views,"25000000
+",4,3,1,kanal,"ads@gmail.com
+",12345678911,property_imgs/img_7.jpg,house,""
+Cozy Apartment in Abbottabad,abbottabad,Jinnahabad,rent,Furnished apartment near schools and markets,"35000
+",2,1,1000,sqft,ads@gmail.com,12345678911,property_imgs/hero_bg_1.jpg,apartment,""
+Affordable Flat in Muzaffarabad,muzaffarabad,Chattar,rent,Basic furnished flat with electricity backup,"20000
+",1,1,800,sqft,ahmed@gmail.com,12345678911,property_imgs/img_2_nQMKnRH.jpg,apartment,""

@@ -1,0 +1,111 @@
+<!doctype html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="csrf-token" content="{{ csrf_token }}">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{% static 'css/dashbored.css' %}">
+    <link href="{% static 'css/property.css' %}" rel="stylesheet">
+    {% block title %}<title>Agent Form</title>{% endblock %}
+</head>
+<body>
+
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-12">
+
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+            <form method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+
+                <!-- Card 1: Agency and Phone -->
+                <div class="card p-4 mb-4 shadow-sm custom-card bg-white">
+                    <div class="row justify-content-center text-center">
+                        <!-- Title -->
+                        <div class="col-12">
+                            <h4 class="text-success fs-1 fw-bold">Agent Details</h4>
+                        </div>
+
+                        <!-- Agency Dropdown -->
+   <input name="agency" id="agencyInput" list="agencyOptions" class="form-control" placeholder="Type or select your agency" autocomplete="off">
+<datalist id="agencyOptions">
+    {% for agency in agencies %}
+        <option value="{{ agency }}"></option>
+    {% endfor %}
+</datalist>
+{% if form.agency.errors %}
+    <div class="text-danger">{{ form.agency.errors.0 }}</div>
+{% endif %}
+
+                        <!-- Phone Number -->
+                        <div class="col-12 mt-3">
+                            <label for="{{ form.phone.id_for_label }}" class="form-label fw-bold fs-5 mt-3">Phone Number</label><br>
+                            <div style="max-width: 400px;" class="mx-auto mb-4 mt-2">
+                                {{ form.phone }}
+                            </div>
+                            {% if form.phone.errors %}
+                                <div class="error text-danger mt-1">{{ form.phone.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2: Profile Picture -->
+                <div class="card p-4 shadow-sm mb-4 custom-card bg-white">
+                    <div class="row justify-content-center text-center">
+                        <div class="col-md-12 d-flex justify-content-center text-center">
+                            <div class="d-flex align-items-center mb-3 mt-2">
+                                <div class="bg-light rounded-circle p-3 me-3">
+                                    <i class="fas fa-user-circle text-success fs-4"></i>
+                                </div>
+                                <div>
+                                    <h4 class="mb-0 fs-4 fw-bold text-success">Upload Profile Photo</h4>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-12 d-flex justify-content-center text-center mt-4">
+                            <div class="mb-4">
+                                <div class="border border-2 border-dashed rounded p-4 text-center upload-section mt-4">
+                                    {{ form.profile_picture }}
+                                    <small class="text-muted d-block mt-2">Max size 5MB, .jpg .png only</small>
+                                    {% if form.profile_picture.errors %}
+                                        <div class="error text-danger mt-2">{{ form.profile_picture.errors.0 }}</div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Submit Button -->
+                <div class="text-center mt-4">
+                    <button type="submit" class="btn btn-success px-4 py-2 fw-bold" style="font-size: 1.1rem;">
+                        <i class="fas fa-paper-plane me-2"></i> Submit Agent Info
+                    </button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

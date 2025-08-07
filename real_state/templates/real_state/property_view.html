@@ -1,0 +1,48 @@
+    {% extends 'real_state/base.html' %}
+    {% load static %}
+
+    {% block first %}
+    <div class="container py-5 mt-5">
+        <h2 class="text-center fw-bold mb-4 mt-5">
+            {% if request.GET.agency_id %}
+                {% if request.GET.purpose %}
+                    {{ request.GET.purpose }} Properties from Agency
+                {% else %}
+                    Rent Properties from Agency
+                {% endif %}
+            {% else %}
+                All Properties
+            {% endif %}
+        </h2>
+
+
+        <div class="row">
+            {% if properties %}
+                {% for property in properties %}
+                <div class="col-md-4 mb-4 mt-4">
+                    <a href="{% url 'detail' property.id %}" class="text-decoration-none text-dark">
+                    <div class="card h-100 shadow-sm">
+                        {% if property.images.first %}
+                            <img src="{{ property.images.first.image.url }}" class="card-img-top" alt="Property Image" style="height: 200px; object-fit: cover;">
+                        {% else %}
+                            <img src="{% static 'images/no.jpg' %}" class="card-img-top" alt="No Image" style="height: 200px; object-fit: cover;">
+                        {% endif %}
+                        <div class="card-body">
+                            <h5 class="card-title">{{ property.title }}</h5>
+                            <p class="card-text">
+                                {{ property.city }} — {{ property.price }} PKR<br>
+                                {{ property.purpose }} | {{ property.property_type }}
+                            </p>
+                            <a href="#" class="btn btn-primary w-100">View Details</a>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <div class="col-12 text-center">
+                    <p class="text-muted fs-4">No properties found for this selection.</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+    {% endblock %}
