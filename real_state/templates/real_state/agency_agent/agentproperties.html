@@ -1,0 +1,107 @@
+{% extends 'real_state/agency_agent/agent.html' %}
+{% load static %}
+<% block title %><title>Dashboard | Properties</title> <% endblock %>
+
+{% block main %}
+<div class="container-fluid pt-4 px-4 ">
+    <div class="row g-4">
+        <div class="col-12 ">
+            <div class="bg-white rounded p-4 shadow-sm">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h4 class="mb-0 fs-2">Agent Properties</h4>
+                </div>
+
+                <div class="row g-4">
+                    {% for property in properties %}
+                    <div class="col-xl-4 col-md-6">
+                        <div class="property-card card h-100 border-0 shadow-sm">
+                            <div class="position-relative">
+                                <!-- Carousel -->
+                                <div id="carousel{{ property.id }}" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="2000">
+                                    <div class="carousel-inner">
+                                        {% for img in property.images.all %}
+                                            <div class="carousel-item {% if forloop.first %}active{% endif %}">
+                                                <img src="{{ img.image.url }}" class="d-block w-100 card-img-top property-image" alt="{{ property.title }}">
+                                            </div>
+                                        {% endfor %}
+                                    </div>
+                                </div>
+
+                                <!-- Actions -->
+                                <div class="property-actions">
+                                    <a href="{% url 'edit_property_by_agent' property.id %}" class="btn btn-sm btn-warning">
+                                        <i class="fa fa-edit"></i>
+                                    </a>
+                                    <form method="post" action="{% url 'deleteproperty' property.id %}" class="d-inline">
+                                        {% csrf_token %}
+                                        <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure you want to delete this property?')">
+                                            <i class="fa fa-trash"></i>
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+
+                            <div class="card-body">
+                                <h5 class="card-title">{{ property.title }}</h5>
+                                <p class="card-text text-muted">
+                                    <i class="fa fa-map-marker-alt text-success me-2"></i>
+                                    {{ property.location }}, {{ property.city }}
+                                </p>
+                                <div class="property-features d-flex justify-content-between">
+                                    <span><i class="fa fa-bed me-1"></i> {{ property.bedrooms }} Beds</span>
+                                    <span><i class="fa fa-bath me-1"></i> {{ property.bathrooms }} Baths</span>
+                                    <span><i class="fa fa-ruler-combined me-1"></i> {{ property.area_size }} {{ property.area_unit }}</span>
+                                </div>
+                            </div>
+
+                            <div class="card-footer bg-white border-0">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <h5 class="mb-0 text-success">${{ property.price|floatformat:"0" }}</h5>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% empty %}
+                    <div class="col-12 text-center py-5">
+                        <i class="fa fa-home fa-4x text-muted mb-4"></i>
+                        <h5>No Properties Found</h5>
+                        <p class="text-muted">You don't have any properties yet.</p>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Styling -->
+<style>
+    .property-card {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .property-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+    .property-image {
+        height: 200px;
+        object-fit: cover;
+    }
+    .property-actions {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        z-index: 10;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+    .property-card:hover .property-actions {
+        opacity: 1;
+    }
+    .property-features span {
+        font-size: 14px;
+        color: #6c757d;
+    }
+</style>
+
+{% endblock %}

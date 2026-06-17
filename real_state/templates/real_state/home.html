@@ -1,0 +1,322 @@
+{% extends  'real_state/base.html' %}
+{% load static %}
+{% block title %}<title>Real State</title>{% endblock %}
+{% block first %}
+<!--HERO-SECTION-->
+<div class="hero-wrap" style="background-image: url('{% static 'images/bg_2.jpg' %}');"
+     data-stellar-background-ratio="0.5">
+    <div class="overlay"></div>
+    <div class="overlay-2"></div>
+    <div class="container">
+        <div class="row no-gutters slider-text justify-content-center align-items-center">
+            <div class="col-lg-8 text-center text-dark">
+                <h1>Find Properties That Make You Money</h1>
+                <a href="#Search" class="btn btn-primary mt-3 p-3 rounded-pill">Search Properties</a>
+            </div>
+        </div>
+    </div>
+    <div class="mouse">
+        <a href="#properties" class="mouse-icon">
+            <div class="mouse-wheel"><span class="ion-ios-arrow-round-down"></span></div>
+        </a>
+    </div>
+</div>
+
+<section class="SEARCH py-5 bg-white" id="Search">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12">
+                <form class="p-4 bg-white rounded shadow" method="GET" action="{% url 'search' %}">
+    <!-- First Row: City and Location -->
+    <div class="row g-3 mb-3">
+        <div class="col-md-3">
+            <label>City</label>
+            <input type="text" name="city" class="form-control" placeholder="City">
+        </div>
+        <div class="col-md-6">
+            <label>Location</label>
+            <input type="text" name="location" class="form-control" placeholder="Location">
+        </div>
+    </div>
+
+    <!-- Second Row: Property Type, Status, and Price Limit -->
+    <div class="row g-3 mb-3">
+        <div class="col-md-3">
+            <label>Property Type</label>
+            <select name="property_type" class="form-select">
+                <option value="">Any</option>
+                <option value="Apartment">Apartment</option>
+                <option value="House">House</option>
+            </select>
+        </div>
+        <div class="col-md-3">
+            <label>Status</label>
+            <select name="purpose" class="form-select">
+                <option value="">Rent/Sale</option>
+                <option value="Rent">Rent</option>
+                <option value="Sale">Sale</option>
+            </select>
+        </div>
+        <div class="col-md-3">
+            <label>Price Limit</label>
+            <select name="price" class="form-select">
+                <option value="5000">PKR 500,000</option>
+                <option value="10000">PKR 1,000,000</option>
+                <option value="50000">PKR 5,000,000</option>
+                <option value="100000">PKR 1,00,00,000</option>
+                <option value="200000">PKR 2,00,00,000</option>
+                <option value="300000">PKR 3,00,00,000</option>
+                <option value="400000">PKR 4,00,00,000</option>
+                <option value="500000">PKR 5,00,00,000</option>
+                <option value="600000">PKR 6,00,00,000</option>
+                <option value="700000">PKR 7,00,00,000</option>
+                <option value="800000">PKR 8,00,00,000</option>
+                <option value="900000">PKR 9,00,00,000</option>
+                <option value="1000000">PKR 10,00,00,000</option>
+                <option value="2000000">PKR 50,00,00,000</option>
+            </select>
+        </div>
+
+        <div class="col-md-3 d-flex justify-content-center align-items-center" style="height: 100px;">
+            <button class="btn btn-primary px-5 py-3 fs-5">Search</button>
+        </div>
+    </div>
+</form>
+
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Featured Agencies -->
+<section class="py-5 bg-light" id="agencies">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-12 heading-section text-center mb-5">
+        <span class="subheading fs-5 text-muted">Our Partners</span>
+        <h2 class="mb-2 display-6 fw-bold">Featured Agencies</h2>
+      </div>
+    </div>
+
+    <div class="position-relative ">
+      <button class="carousel-arrow left position-absolute top-50 start-0 translate-middle-y btn btn-light shadow-sm z-3" onclick="moveCarousel(-1)">
+        <i class="bi bi-arrow-left fs-4"></i>
+      </button>
+
+<div class="agency-container overflow-hidden px-4">
+  <div id="agency-carousel" class="row g-4">
+    {% for agency in agencies %}
+    <div class="col-6 col-lg-3 agency-item">
+      <div class="bg-white rounded-3 shadow-sm p-4 d-flex align-items-center h-100 agency-card"
+           onclick="window.location.href='{% url 'agencydetails' agency.id %}'">
+        {% if agency.logo %}
+          <img src="{{ agency.logo.url }}" class="rounded me-4" style="width: 70px; height: 70px; object-fit: contain;" alt="{{ agency.Agency_name|default:'No Name' }}">
+        {% else %}
+          <img src="/media/placeholder_agency.jpg" class="rounded me-4" style="width: 70px; height: 70px; object-fit: contain;" alt="No Logo">
+        {% endif %}
+        <div class="w-100">
+          <p class="fw-bold mb-2 text-start fs-6">{{ agency.Agency_name|default:'No Name'|truncatechars:20 }}</p>
+
+          <!-- Container for both location and view link -->
+          <div class="info-container">
+            <!-- Location Info (visible by default) -->
+            <div class="location-info">
+              <small class="text-muted d-flex align-items-center justify-content-start fs-7">
+                <i class="bi bi-geo-alt-fill text-success me-2 fs-6"></i>
+                <span>{{ agency.city|default:'Islamabad' }}</span>
+              </small>
+            </div>
+
+            <!-- View Agency Link (hidden until hover) -->
+            <div class="view-link">
+              <small class="text-primary d-flex align-items-center justify-content-start fs-7">
+                <i class="bi bi-eye-fill me-2 fs-6"></i>
+                <span>View Agency</span>
+              </small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+
+
+      <button class="carousel-arrow right position-absolute top-50 end-0 translate-middle-y btn btn-light shadow-sm z-3" onclick="moveCarousel(1)">
+        <i class="bi bi-arrow-right fs-4"></i>
+      </button>
+    </div>
+  </div>
+</section>
+
+
+
+
+<!--Properties-->
+<section id="properties">
+<div class="container my-4">
+  <div class="row g-4">
+    <div class="col-md-12 heading-section text-center mb-5">
+      <span class="subheading">What we offer</span>
+      <h2 class="mb-2">Properties</h2>
+    </div>
+
+    {% for property in properties %}
+        <div class="col-lg-4 col-md-6">
+            <a href="{% url 'detail' property.id %}" class="text-decoration-none text-dark">
+                <div class="card h-100 shadow-sm d-flex flex-column" style="height: 420px;">
+                <div class="position-relative">
+                    <!-- Bootstrap Carousel -->
+                    <div id="carousel-{{ property.id }}" class="carousel slide carousel-fade" data-bs-ride="carousel"  data-bs-interval="3000">
+                        <div class="carousel-inner" style="height: 180px;">
+                            {% for image in property.images.all %}
+                                <div class="carousel-item {% if forloop.first %}active{% endif %}">
+                                    <img src="{{ image.image.url }}" class="d-block w-100 object-fit-cover" style="height: 180px;" alt="Property Image">
+                                </div>
+                            {% empty %}
+                                <div class="carousel-item active">
+                                    <img src="/media/placeholder.jpg" class="d-block w-100 object-fit-cover" style="height: 180px;" alt="No Image">
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title mb-2 fw-bold">PKR {{ property.price }}</h5>
+                    <h3 class="card-title mb-2">{{ property.title }}</h3>
+                    <p class="mb-1 fw-semibold">{{ property.location }}</p>
+                    <p class="features text-muted small mb-2">
+                        <span>🛏 {{ property.bedrooms }}</span>
+                        <span>🛁 {{ property.bathrooms }}</span>
+                        <span>📐 {{ property.area_size }} {{ property.area_unit }}</span>
+                    </p>
+                    <p class="text-muted small mb-3">
+                        {{ property.description|truncatewords:5 }} <a href="#" class="text-primary fw-semibold">See more...</a>
+                    </p>
+                    <div class="mt-auto d-flex justify-content-between ">
+                        <button class="btn btn-custom rounded-pill" style="background-color: rgb(40, 228, 40);">📞 Call</button>
+                        <button class="btn btn-custom rounded-pill" style="background-color: #d4ca68;">📧 Email</button>
+                    </div>
+                </div>
+            </div>
+         </div>
+    {% empty %}
+            <div class="col-12 text-center">
+                <p class="text-muted">No properties There.</p>
+            </div>
+    {% endfor %}
+  </div>
+
+  <!-- "See All" Button -->
+  <div class="text-center mt-5 ">
+    <a href="{% url 'property' %}" class="btn btn-primary px-5 py-3">See All Properties</a>
+  </div>
+</div>
+</section>
+
+<style>
+  .agency-card {
+    position: relative;
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+
+  .agency-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+  }
+
+  .info-container {
+    position: relative;
+    height: 24px; /* Fixed height to prevent layout shift */
+  }
+
+  .location-info, .view-link {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    transition: opacity 0.3s ease;
+  }
+
+  .location-info {
+    opacity: 1;
+  }
+
+  .view-link {
+    opacity: 0;
+  }
+
+  .agency-card:hover .location-info {
+    opacity: 0;
+  }
+
+  .agency-card:hover .view-link {
+    opacity: 1;
+  }
+  .agency-container {
+    padding: 0 50px; /* Increased from 30px to 50px */
+    margin: 0 20px; /* Added margin to create more space for arrows */
+  }
+  .carousel-arrow {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    transform: translateY(-50%); /* Ensures proper vertical alignment */
+  }
+  .carousel-arrow.left {
+    left: -25px; /* Positioned further left */
+  }
+  .carousel-arrow.right {
+    right: -25px; /* Positioned further right */
+  }
+  .agency-item {
+    display: none;
+  }
+  .agency-item:nth-child(-n+8) {
+    display: block;
+  }
+  .fs-7 {
+    font-size: 0.9rem;
+  }
+  .rounded-3 {
+    border-radius: 0.75rem !important;
+  }
+</style>
+
+<script>
+let currentPage = 0;
+const itemsPerPage = 8; // 2 rows × 4 items
+
+function moveCarousel(direction) {
+  const items = document.querySelectorAll('.agency-item');
+  const totalPages = Math.ceil(items.length / itemsPerPage);
+
+  currentPage += direction;
+
+  // Handle wrap-around
+  if (currentPage < 0) currentPage = totalPages - 1;
+  if (currentPage >= totalPages) currentPage = 0;
+
+  // Hide all items
+  items.forEach(item => item.style.display = 'none');
+
+  // Show items for current page
+  const startIndex = currentPage * itemsPerPage;
+  const endIndex = startIndex + itemsPerPage;
+
+  for (let i = startIndex; i < endIndex && i < items.length; i++) {
+    items[i].style.display = 'block';
+  }
+}
+
+// Initialize first page
+document.addEventListener('DOMContentLoaded', function() {
+  moveCarousel(0);
+});
+</script>
+
+{% endblock  %}
+

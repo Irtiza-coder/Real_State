@@ -1,0 +1,50 @@
+
+
+
+      .listing-badge-hot {
+  background-color: #d00000;
+  color: white;
+  font-size: 0.7rem;
+  padding: 4px 8px;
+  border-radius: 4px;
+  position: absolute;
+  top: 10px;
+  left: 10px;
+}
+.listing-card {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  overflow: hidden;
+  background-color: white;
+}
+.listing-image {
+  object-fit: cover;
+  height: 100%;
+  width: 100%;
+}
+.listing-icons span {
+  margin-right: 12px;
+  font-size: 0.9rem;
+}
+.listing-btn {
+  width: 200px;
+}
+
+
+        .badge-hot {
+      background-color: #e60000;
+      color: #fff;
+      font-size: 0.75rem;
+      padding: 0.3em 0.6em;
+      border-radius: 4px;
+    }
+    .price {
+      font-size: 1.4rem;
+      font-weight: bold;
+    }
+    .features span {
+      margin-right: 10px;
+    }
+    .btn-custom {
+      width: 48%;
+    }
