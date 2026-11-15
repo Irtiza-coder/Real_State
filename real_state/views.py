@@ -9,7 +9,6 @@ from django.core.exceptions import PermissionDenied
 from django.core.paginator import Paginator
 from django.core.mail import send_mail
 from django.http import JsonResponse, HttpResponseNotAllowed,HttpResponseForbidden
-from django.views.decorators.csrf import csrf_exempt
 
 def basepage(req):
     return render(req, 'real_state/base.html')
@@ -101,20 +100,29 @@ def search_page(request):
     featured_properties = Property.objects.all()[:6]
 
     city = request.GET.get('city', '').strip()
+    location = request.GET.get('location', '').strip()
     property_type = request.GET.get('property_type', '').strip()
     purpose = request.GET.get('purpose', '').strip()
+    price = request.GET.get('price', '').strip()
 
     properties = Property.objects.all()
 
     if city:
         properties = properties.filter(city__iexact=city)
+    if location:
+        properties = properties.filter(location__icontains=location)
     if property_type:
         properties = properties.filter(property_type__iexact=property_type)
 
     if purpose:  # Using 'purpose' instead of 'status'
         properties = properties.filter(purpose__iexact=purpose)
+    if price:
+        try:
+            properties = properties.filter(price__lte=float(price))
+        except ValueError:
+            pass
     # If no filters applied, return empty queryset
-    if not city and not property_type and not purpose:
+    if not city and not location and not property_type and not purpose and not price:
         properties = Property.objects.none()
 
     return render(request, 'real_state/Search_page.html', {
@@ -123,7 +131,7 @@ def search_page(request):
     })
 
 def detail(req,pk):
-    properties = Property.objects.get(pk=pk)
+    properties = get_object_or_404(Property, pk=pk)
     property = Property.objects.all()[:6]
     return render(req, 'real_state/Details.html',{'properties':properties , 'property':property})
 
@@ -526,9 +534,7 @@ def delete_property(request, property_id):
         messages.success(request, "Property deleted successfully.")
         return redirect('dash_properties')
 
-    # If none matched
-    # messages.error(request, "You are not authorized to delete this property.")
-    # return redirect('home')
+    return HttpResponseForbidden("You are not authorized to delete this property.")
 
 # def send_confirmation_email(user_email, user_name):
 #     subject = 'Welcome to Real Estate Site'
@@ -544,7 +550,6 @@ def logout_view(request):
     request.session.flush()  # Clears the session
     return redirect('login')  # Redirects to login page
 
-@csrf_exempt
 def delete_image(request, image_id):
     if request.method == 'DELETE':
         try:
@@ -597,7 +602,10 @@ def agentproperties(request):
 
 
 def agency(request):
-    user = get_object_or_404(sign_up, id=request.session['user_id'])
+    user_id = request.session.get('user_id')
+    if not user_id:
+        return redirect('login')
+    user = get_object_or_404(sign_up, id=user_id)
     agency = get_object_or_404(Agency, user=user)
 
     agents = Agent.objects.filter(agency=agency)
@@ -617,10 +625,26 @@ def agency(request):
     }
     return render(request, 'real_state/agency_agent/agency.html', context)
 
+def delete_agent(request,pk):
+    user_id = request.session.get('user_id')
+    if not user_id:
+        return redirect('login')
+    agency = get_object_or_404(Agency, user_id=user_id)
+    agent = get_object_or_404(Agent, id=pk)
+
+    if agent.agency_id != agency.id:
+        return HttpResponseForbidden("You are not allowed to delete this agent.")
+
+    agent.delete()
+    messages.success(request, "Agent deleted successfully.")
+    return redirect("agentlist")
 
 
 def agencyprop(request):
-    user = get_object_or_404(sign_up, id=request.session['user_id'])
+    user_id = request.session.get('user_id')
+    if not user_id:
+        return redirect('login')
+    user = get_object_or_404(sign_up, id=user_id)
     agency = get_object_or_404(Agency, user=user)
 
     # Get all agents under this agency
@@ -628,9 +652,6 @@ def agencyprop(request):
 
     # ✅ Filter properties added by those agents
     properties = Property.objects.filter(key_agent__in=agents).order_by('-id')
-
-    print("Current Agency ID:", agency.id)
-    print("All agent IDs under this agency:", list(agents.values_list('id', flat=True)))
 
     # Paginate the properties (e.g., 6 per page)
     # paginator = Paginator(properties, 6)
@@ -690,7 +711,10 @@ def agentpropadd(request):
     return render(request, 'real_state/agency_agent/addproper.html', context)
 
 def agentlist(request):
-    user = get_object_or_404(sign_up, id=request.session['user_id'])
+    user_id = request.session.get('user_id')
+    if not user_id:
+        return redirect('login')
+    user = get_object_or_404(sign_up, id=user_id)
     agency = get_object_or_404(Agency, user=user)
     agents = Agent.objects.filter(agency=agency)
 
@@ -705,7 +729,10 @@ def agentlist(request):
 
 
 def complete_agency_form(request):
-    user = get_object_or_404(sign_up, id=request.session.get('user_id'))
+    user_id = request.session.get('user_id')
+    if not user_id:
+        return redirect('login')
+    user = get_object_or_404(sign_up, id=user_id)
 
     if user.role != 'agency':
         return redirect('login')

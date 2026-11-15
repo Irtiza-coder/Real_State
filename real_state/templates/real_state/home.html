@@ -30,36 +30,36 @@
     <!-- First Row: City and Location -->
     <div class="row g-3 mb-3">
         <div class="col-md-3">
-            <label>City</label>
-            <input type="text" name="city" class="form-control" placeholder="City">
+            <label for="search-city">City</label>
+            <input id="search-city" type="text" name="city" class="form-control" placeholder="City">
         </div>
         <div class="col-md-6">
-            <label>Location</label>
-            <input type="text" name="location" class="form-control" placeholder="Location">
+            <label for="search-location">Location</label>
+            <input id="search-location" type="text" name="location" class="form-control" placeholder="Location">
         </div>
     </div>
 
     <!-- Second Row: Property Type, Status, and Price Limit -->
     <div class="row g-3 mb-3">
         <div class="col-md-3">
-            <label>Property Type</label>
-            <select name="property_type" class="form-select">
+            <label for="search-property-type">Property Type</label>
+            <select id="search-property-type" name="property_type" class="form-select">
                 <option value="">Any</option>
                 <option value="Apartment">Apartment</option>
                 <option value="House">House</option>
             </select>
         </div>
         <div class="col-md-3">
-            <label>Status</label>
-            <select name="purpose" class="form-select">
+            <label for="search-purpose">Status</label>
+            <select id="search-purpose" name="purpose" class="form-select">
                 <option value="">Rent/Sale</option>
                 <option value="Rent">Rent</option>
                 <option value="Sale">Sale</option>
             </select>
         </div>
         <div class="col-md-3">
-            <label>Price Limit</label>
-            <select name="price" class="form-select">
+            <label for="search-price">Price Limit</label>
+            <select id="search-price" name="price" class="form-select">
                 <option value="5000">PKR 500,000</option>
                 <option value="10000">PKR 1,000,000</option>
                 <option value="50000">PKR 5,000,000</option>
@@ -98,7 +98,7 @@
     </div>
 
     <div class="position-relative ">
-      <button class="carousel-arrow left position-absolute top-50 start-0 translate-middle-y btn btn-light shadow-sm z-3" onclick="moveCarousel(-1)">
+      <button type="button" aria-label="Previous agencies" class="carousel-arrow left position-absolute top-50 start-0 translate-middle-y btn btn-light shadow-sm z-3" onclick="moveCarousel(-1)">
         <i class="bi bi-arrow-left fs-4"></i>
       </button>
 
@@ -143,7 +143,7 @@
 
 
 
-      <button class="carousel-arrow right position-absolute top-50 end-0 translate-middle-y btn btn-light shadow-sm z-3" onclick="moveCarousel(1)">
+      <button type="button" aria-label="Next agencies" class="carousel-arrow right position-absolute top-50 end-0 translate-middle-y btn btn-light shadow-sm z-3" onclick="moveCarousel(1)">
         <i class="bi bi-arrow-right fs-4"></i>
       </button>
     </div>

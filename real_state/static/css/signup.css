@@ -1,49 +1,43 @@
-    .ftco_navbar {
-            padding: 0;
-            background: #fff;
-            z-index: 3;
-            position: relative;
-    }
+/* Login / Signup page navbar — matches main page dark theme */
 
-     .ftco-navbar-light {
-            background: transparent !important;
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            z-index: 3;
-            padding-top: 20px;
-          }
+.ftco_navbar {
+    padding: 0;
+    z-index: 3;
+}
 
-          .ftco-navbar-light .navbar-brand {
-            color: #000;
-          }
+/* Keep the navbar dark (not transparent) on login/signup pages */
+.ftco-navbar-light {
+    background: #222 !important;
+    z-index: 3;
+    padding-top: 0;
+}
 
-          .ftco-navbar-light .navbar-brand:hover,
-          .ftco-navbar-light .navbar-brand:focus {
-            color: #000;
-          }
+/* Brand text — white like main page */
+.ftco-navbar-light .navbar-brand {
+    color: #fff !important;
+}
+.ftco-navbar-light .navbar-brand:hover,
+.ftco-navbar-light .navbar-brand:focus {
+    color: #f0f0f0 !important;
+}
 
-          .ftco-navbar-light .navbar-nav > .nav-item > .nav-link {
-            font-size: 18px;
-            padding-top: 0.9rem;
-            padding-bottom: 0.9rem;
-            padding-left: 20px;
-            padding-right: 20px;
-            color: #000;
-            position: relative;
-            opacity: 1 !important;
-          }
+/* Nav links — white text like main page */
+.ftco-navbar-light .navbar-nav > .nav-item > .nav-link {
+    font-size: 16px;
+    padding-top: 0.9rem;
+    padding-bottom: 0.9rem;
+    padding-left: 20px;
+    padding-right: 20px;
+    color: #fff !important;
+    position: relative;
+    opacity: 1 !important;
+}
 
-          .ftco-navbar-light .navbar-nav > .nav-item > .nav-link:hover,
-          .navbar-brand
-            .ftco-navbar-light
-            .navbar-nav
-            > .nav-item
-            > .nav-link:focus,
-          .navbar-brand {
-            color: #e8ebea;
-          }
-          .ml-auto {
-            margin-left: auto !important;
-          }
+.ftco-navbar-light .navbar-nav > .nav-item > .nav-link:hover {
+    color: #d4ca68 !important;
+}
+
+/* Fix Bootstrap 5 alignment */
+.ms-auto {
+    margin-left: auto !important;
+}

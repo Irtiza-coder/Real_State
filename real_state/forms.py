@@ -102,13 +102,11 @@ class PropertyForm(forms.ModelForm):
             }),
             'email': forms.EmailInput(attrs={
                 'class': 'form-control mt-2',
-                'style': 'width: 400px;',
                 'placeholder': 'Enter Email',
                 'required': True
             }),
             'mobile_no': forms.TextInput(attrs={
                 'class': 'form-control mt-2',
-                'style': 'width: 400px;',
                 'placeholder': 'Enter Phone Number',
                 'required': True
             }),
@@ -117,7 +115,7 @@ class PropertyForm(forms.ModelForm):
                 'required': True
             }, choices=CITY_CHOICES),
             'area_unit': forms.Select(attrs={
-                'class': 'form-select w-50',
+                'class': 'form-select',
                 'required': True
             }, choices=AREA_UNIT_CHOICES),
         

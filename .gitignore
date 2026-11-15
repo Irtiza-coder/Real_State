@@ -69,5 +69,3 @@ htmlcov/
 # Ignore migrations (optional – useful if you want to track only initial ones manually)
 **/migrations/*.pyc
 **/migrations/__pycache__/
-**/migrations/*.py
-!**/migrations/__init__.py

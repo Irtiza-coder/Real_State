@@ -14,8 +14,8 @@
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="{% static 'css/dashbored.css' %}">
-    <link href="{% static 'css/property.css' %}" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/dashbored.css' %}?v=20261115">
+    <link href="{% static 'css/property.css' %}?v=20261115" rel="stylesheet">
     {% block title %}<title>Agent Form</title>{% endblock %}
 </head>
 <body>
@@ -45,7 +45,13 @@
                         </div>
 
                         <!-- Agency Dropdown -->
-   <input name="agency" id="agencyInput" list="agencyOptions" class="form-control" placeholder="Type or select your agency" autocomplete="off">
+                        <div class="d-flex justify-content-center">
+                            <input name="agency" id="agencyInput" list="agencyOptions"
+                                   class="form-control"
+                                   style="width: 100%; max-width: 400px;"
+                                   placeholder="Type or select your agency"
+                                    autocomplete="off">
+                        </div>
 <datalist id="agencyOptions">
     {% for agency in agencies %}
         <option value="{{ agency }}"></option>
